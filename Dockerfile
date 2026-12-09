@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /workspace
 COPY axion-mail-service/axion-mail-service.csproj axion-mail-service/
 RUN dotnet restore axion-mail-service/axion-mail-service.csproj
@@ -8,7 +8,7 @@ RUN dotnet publish axion-mail-service/axion-mail-service.csproj \
     --no-restore \
     --output /app/publish
 
-FROM mcr.microsoft.com/dotnet/aspnet:8.0
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
 COPY --from=build /app/publish .
 EXPOSE 24004
